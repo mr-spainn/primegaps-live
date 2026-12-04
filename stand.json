@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-04T23:43:03+01:00",
- "laeuft": false,
- "worker": 0,
+ "stand": "2026-12-05T00:46:25+01:00",
+ "laeuft": true,
+ "worker": 4,
  "bereich_start": 80000000000000000,
  "bereich_ende": 90000000000000000,
  "phase": "suche",
@@ -10,7 +10,7 @@
  "bloecke_gesamt": 2000000,
  "anteil": 0.991908,
  "erreicht_bis": 89904250000000000,
- "zahlen_pro_s": 4097168882,
+ "zahlen_pro_s": null,
  "fertig_ca": null,
  "naechster_bereich": 70000000000000000,
  "treffer": [
