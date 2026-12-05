@@ -90,20 +90,20 @@ tr.top td { font-weight:650 }
 
 <div class="tiles">
  <div class="tile"><div class="l">Fortschritt</div><div class="v">0.53 %</div>
-   <div class="s">10.523 von 2.000.000 Blöcken</div></div>
+   <div class="s">10.577 von 2.000.000 Blöcken</div></div>
  <div class="tile"><div class="l">Treffer</div><div class="v">5</div>
    <div class="s">Lücken ≥ 900 · davon 0 ≥ 1.000</div></div>
  <div class="tile"><div class="l">Größte Lücke</div><div class="v">972</div>
    <div class="s mono">70016115349507897</div></div>
- <div class="tile"><div class="l">Tempo</div><div class="v">7,8 Mrd./s</div>
+ <div class="tile"><div class="l">Tempo</div><div class="v">7,9 Mrd./s</div>
    <div class="s">Zahlen pro Sekunde</div></div>
  <div class="tile"><div class="l">Fertig ca.</div><div class="v">20.12.2026</div>
-   <div class="s">noch 14,7 Tage</div></div>
+   <div class="s">noch 14,6 Tage</div></div>
 </div>
 
 <div class="card">
  <h2>Fortschritt im Bereich</h2>
- <div class="meter" role="progressbar" aria-valuenow="0.53" aria-valuemin="0" aria-valuemax="100"><div style="width:0.526%"></div></div>
+ <div class="meter" role="progressbar" aria-valuenow="0.53" aria-valuemin="0" aria-valuemax="100"><div style="width:0.529%"></div></div>
  <div class="row"><span>lückenlos geprüft bis <span class="mono">70000450000000000</span></span><span>Ziel 8 · 10¹⁶</span></div>
 </div>
 
@@ -117,26 +117,29 @@ Block 4 Mrd.) ist unverändert.</p>
 <table><thead><tr><th>Messung</th><th>Ergebnis</th></tr></thead><tbody>
 <tr><td>Dein Langzeitlauf 9,9 · 10¹⁶ bis 10¹⁷ (M6)</td><td>125,3 Mrd./s · 187 Treffer, <b>Tupel für Tupel identisch</b> mit dem Mac-mini-Lauf</td></tr>
 <tr class="top"><td>Mac mini M4, Test 8,90 bis 8,91 · 10¹⁶ (10¹⁴ Zahlen, 28 min)</td><td><b>59,2 Mrd./s</b> · 11 von 11 Treffern identisch mit rev15, keine fehlende, keine zusätzliche</td></tr>
-<tr><td>Prozessorlast des GPU-Programms</td><td>ca. 2 % eines Kerns; der CPU-Lauf rechnet daneben unverändert weiter</td></tr>
+<tr><td>Prozessorlast des GPU-Programms</td><td>ca. 2 % eines Prozessorkerns</td></tr>
 </tbody></table>
 <p class="hinweis" style="margin-top:8px">Warum weniger als bei dir: Die M4-Grafikkarte hat 10 Kerne und ist eine Generation älter
-als die des M6. Feinabstimmung der Threadzahlen für den M4 steht noch aus.</p>
+als die des M6. Threadzahlen, Budget, Hybridgrenze und Blockgröße wurden auf dem M4 durchgemessen: deine Einstellung ist
+auch hier die schnellste, alle anderen lagen gleichauf oder bis 13 % darunter.</p>
 
-<h2 style="margin-top:18px">Was noch offen ist</h2>
-<p><b>SPRP-Liste:</b> Deine Liste SPRP_V40.txt gilt nur für 9,9 · 10¹⁶ bis 1,001 · 10¹⁷. Der Test oben lief ohne Liste
-(Testmodus). Für Dauerläufe in anderen Bereichen brauchen wir die Basis-2-starken Pseudoprimzahlen dort. Die bekannten
-öffentlichen Quellen (Feitsma, SFU) sind nicht mehr erreichbar. <b>Frage an dich: Woher stammt deine Liste?</b>
-Alternative: ein zweiter Primzahltest (BPSW) im Kernel, dann ist jedes Ergebnis unter 2⁶⁴ ohne Liste exakt, kostet aber
-geschätzt 20–30 % Tempo.</p>
-<p><b>Häufigkeiten:</b> Die GPU-Version findet alle Lücken ab 900. Die Häufigkeit jeder Lückengröße und die Merit-20-Liste
-(bei 7 · 10¹⁶ schon ab Lücke 776) liefert nur der CPU-Lauf. Darum läuft der CPU-Lauf weiter; die GPU käme als Ergänzung dazu, sobald die SPRP-Frage geklärt ist.</p>
+<h2 style="margin-top:18px">Seit 5.12., 17:03 Uhr: nur noch GPU, nur Lücken ≥ 900</h2>
+<p>Auf deinen Wunsch (keine Häufigkeiten, keine Auswertungen) rechnet jetzt die Grafikkarte den Bereich 7 bis 8 · 10¹⁶,
+Fortschritt ganz oben in „GPU-Lauf“. Dauer etwa 2 Tage statt gut 2 Wochen auf dem Prozessor. Der Prozessor ist damit
+weitgehend frei; der alte CPU-Lauf auf 7 · 10¹⁶ wird angehalten.</p>
+<p><b>SPRP-Liste selbst berechnet:</b> Für jede Primzahl p von 98.317 bis √n werden alle Kandidaten n = p · k mit
+k ≡ p⁻¹ (mod ord<sub>p</sub>(2)) aufgezählt und mit dem starken Basis-2-Test geprüft. So entsteht jede Basis-2-starke
+Pseudoprimzahl, die dein Sieb nicht schon streicht. Geprüft: unter 10⁹ genau die bekannten 1.282, und in zwei Testbereichen
+identisch mit einer Prüfung jeder einzelnen Zahl. Für 7 bis 8 · 10¹⁶ sind es rund 17.000 Zahlen.</p>
+<p><b>Doppelte Absicherung:</b> Jede gefundene Lücke wird auf dem Prozessor mit einem für alle Zahlen unter 2⁶⁴ bewiesenen
+Primzahltest bestätigt (p und q prim, dazwischen keine Primzahl), und an jeder Blockgrenze prüft der Prozessor zusätzlich
+nach. Dein Raster reicht dort übrigens genau weit genug in den nächsten Block (letzter Punkt 512 hinter der Grenze).</p>
 
 <h2 style="margin-top:18px">Was sonst neu ist</h2>
 <p><b>Dein CPU-Paket vom 2.12.:</b> Es ist dasselbe Verfahren wie rev15 (primesieve-Iterator). Übernommen wurde deine
-Siebgröße 1024 KiB: auf dem M4 ca. 6 % schneller, Ergebnis eines Blocks bitgleich. Gilt seit dem Start von 7 · 10¹⁶.</p>
-<p><b>Bereiche:</b> 9 · 10¹⁶ bis 10¹⁷ und 8 bis 9 · 10¹⁶ sind fertig (Downloads unten bei „Fertige Bereiche“).
-Seit 5.12., 15:19 Uhr läuft 7 bis 8 · 10¹⁶. Der Mac mini rechnet dafür auf 4 von 10 Kernen, damit Domenic ihn
-nebenher nutzen kann; das dauert etwa zwei Wochen.</p>
+Siebgröße 1024 KiB: auf dem M4 ca. 6 % schneller, Ergebnis eines Blocks bitgleich.</p>
+<p><b>Bereiche:</b> 9 · 10¹⁶ bis 10¹⁷ und 8 bis 9 · 10¹⁶ sind fertig (vollständig mit Häufigkeiten, Downloads unten bei
+„Fertige Bereiche“). Die Kacheln und der Balken unter „GPU-Lauf“ zeigen noch den angehaltenen CPU-Lauf.</p>
 <p class="hinweis">In der Nacht zum 5.12. war die Festplatte des Mac mini voll, der Lauf ist mehrmals stehen geblieben und
 von selbst neu gestartet. Alle Dateien wurden geprüft, es fehlt nichts; verloren ging nur Rechenzeit.</p>
 </div>
@@ -302,8 +305,8 @@ auf einem freien Kern neben dem laufenden Lauf.</span></div>
 
 <div class="card">
  <h2>Häufigkeit nach Merit-Stufe</h2>
- <table><thead><tr><th>Merit</th><th>Anzahl</th><th>im Schnitt eine Lücke</th></tr></thead><tbody><tr><td>≥ 20</td><td class="num">245</td><td class="muted">alle 0,2 Bio. Zahlen</td></tr><tr><td>≥ 21</td><td class="num">71</td><td class="muted">alle 0,7 Bio. Zahlen</td></tr><tr><td>≥ 22</td><td class="num">16</td><td class="muted">alle 3,3 Bio. Zahlen</td></tr><tr><td>≥ 23</td><td class="num">5</td><td class="muted">alle 10,5 Bio. Zahlen</td></tr><tr><td>≥ 24</td><td class="num">3</td><td class="muted">alle 17,5 Bio. Zahlen</td></tr><tr><td>≥ 25</td><td class="num">1</td><td class="muted">alle 52,6 Bio. Zahlen</td></tr><tr><td>≥ 26</td><td class="num">0</td><td class="muted">–</td></tr><tr><td>≥ 27</td><td class="num">0</td><td class="muted">–</td></tr><tr><td>≥ 28</td><td class="num">0</td><td class="muted">–</td></tr></tbody></table>
- <div class="row" style="margin-top:8px"><span>Merit = Lücke ÷ ln(Startprimzahl), hier ist ln ≈ 39. Grundlage: 10.523 Blöcke mit vollständiger Auswertung. Alle Lücken ab Merit 20: <a href="daten/luecken_merit20_70000000000000000.txt">luecken_merit20.txt</a></span></div>
+ <table><thead><tr><th>Merit</th><th>Anzahl</th><th>im Schnitt eine Lücke</th></tr></thead><tbody><tr><td>≥ 20</td><td class="num">246</td><td class="muted">alle 0,2 Bio. Zahlen</td></tr><tr><td>≥ 21</td><td class="num">71</td><td class="muted">alle 0,7 Bio. Zahlen</td></tr><tr><td>≥ 22</td><td class="num">16</td><td class="muted">alle 3,3 Bio. Zahlen</td></tr><tr><td>≥ 23</td><td class="num">5</td><td class="muted">alle 10,6 Bio. Zahlen</td></tr><tr><td>≥ 24</td><td class="num">3</td><td class="muted">alle 17,6 Bio. Zahlen</td></tr><tr><td>≥ 25</td><td class="num">1</td><td class="muted">alle 52,9 Bio. Zahlen</td></tr><tr><td>≥ 26</td><td class="num">0</td><td class="muted">–</td></tr><tr><td>≥ 27</td><td class="num">0</td><td class="muted">–</td></tr><tr><td>≥ 28</td><td class="num">0</td><td class="muted">–</td></tr></tbody></table>
+ <div class="row" style="margin-top:8px"><span>Merit = Lücke ÷ ln(Startprimzahl), hier ist ln ≈ 39. Grundlage: 10.577 Blöcke mit vollständiger Auswertung. Alle Lücken ab Merit 20: <a href="daten/luecken_merit20_70000000000000000.txt">luecken_merit20.txt</a></span></div>
 </div>
 
 <div class="card">
@@ -321,7 +324,7 @@ auf einem freien Kern neben dem laufenden Lauf.</span></div>
 <div class="card" id="hoehen">
  <h2>Vergleich der Höhen (Papas Läufe und Mac mini)</h2>
  <div class="scroll"><table><thead><tr><th>Höhe</th><th>Rechner</th><th>geprüft (10¹⁵)</th><th>Lücken ≥ 900</th><th>pro Bio.</th><th>≥ 1.000 pro Bio.</th><th>Merit ≥ 24</th><th>pro Bio.</th><th>größte</th><th>höchster Merit</th><th>Merit von 900</th></tr></thead>
- <tbody><tr><td>10¹⁶</td><td class="muted">Asus-Laptop, läuft</td><td class="num">ca. 0,98</td><td class="num">35</td><td class="num">0,04</td><td class="num">0,001</td><td class="num">35</td><td class="num">0,036</td><td class="num">1022</td><td class="num">27,70</td><td class="num muted">24,40</td></tr><tr><td>7 · 10¹⁶</td><td class="muted">Mac mini (live)</td><td class="num">0,05</td><td class="num">5</td><td class="num">0,10</td><td class="num">0,000</td><td class="num">3</td><td class="num">0,057</td><td class="num">972</td><td class="num">25,06</td><td class="num muted">23,20</td></tr><tr><td>8 · 10¹⁶</td><td class="muted">Mac mini</td><td class="num">10,00</td><td class="num">1625</td><td class="num">0,16</td><td class="num">0,009</td><td class="num">543</td><td class="num">0,054</td><td class="num">1220</td><td class="num">31,34</td><td class="num muted">23,09</td></tr><tr><td>9 · 10¹⁶</td><td class="muted">Mac mini</td><td class="num">10,00</td><td class="num">1754</td><td class="num">0,18</td><td class="num">0,009</td><td class="num">528</td><td class="num">0,053</td><td class="num">1142</td><td class="num">29,21</td><td class="num muted">23,02</td></tr><tr><td>10¹⁷</td><td class="muted">Papa, rev5</td><td class="num">ca. 1,00</td><td class="num">168</td><td class="num">0,17</td><td class="num">0,013</td><td class="num">50</td><td class="num">0,050</td><td class="num">1122</td><td class="num">28,66</td><td class="num muted">22,99</td></tr><tr><td>10¹⁸</td><td class="muted">HP-Laptop</td><td class="num">1,00</td><td class="num">803</td><td class="num">0,80</td><td class="num">0,048</td><td class="num">56</td><td class="num">0,056</td><td class="num">1136</td><td class="num">27,41</td><td class="num muted">21,71</td></tr><tr><td>5 · 10¹⁸</td><td class="muted">Asus-Laptop 2017</td><td class="num">1,00</td><td class="num">2266</td><td class="num">2,27</td><td class="num">0,177</td><td class="num">75</td><td class="num">0,075</td><td class="num">1224</td><td class="num">28,43</td><td class="num muted">20,90</td></tr><tr><td>10¹⁹</td><td class="muted">Asus-Laptop</td><td class="num">1,00</td><td class="num">3269</td><td class="num">3,27</td><td class="num">0,230</td><td class="num">66</td><td class="num">0,066</td><td class="num">1200</td><td class="num">27,43</td><td class="num muted">20,57</td></tr></tbody></table></div>
+ <tbody><tr><td>10¹⁶</td><td class="muted">Asus-Laptop, läuft</td><td class="num">ca. 0,98</td><td class="num">35</td><td class="num">0,04</td><td class="num">0,001</td><td class="num">35</td><td class="num">0,036</td><td class="num">1022</td><td class="num">27,70</td><td class="num muted">24,40</td></tr><tr><td>7 · 10¹⁶</td><td class="muted">Mac mini (live)</td><td class="num">0,05</td><td class="num">5</td><td class="num">0,09</td><td class="num">0,000</td><td class="num">3</td><td class="num">0,057</td><td class="num">972</td><td class="num">25,06</td><td class="num muted">23,20</td></tr><tr><td>8 · 10¹⁶</td><td class="muted">Mac mini</td><td class="num">10,00</td><td class="num">1625</td><td class="num">0,16</td><td class="num">0,009</td><td class="num">543</td><td class="num">0,054</td><td class="num">1220</td><td class="num">31,34</td><td class="num muted">23,09</td></tr><tr><td>9 · 10¹⁶</td><td class="muted">Mac mini</td><td class="num">10,00</td><td class="num">1754</td><td class="num">0,18</td><td class="num">0,009</td><td class="num">528</td><td class="num">0,053</td><td class="num">1142</td><td class="num">29,21</td><td class="num muted">23,02</td></tr><tr><td>10¹⁷</td><td class="muted">Papa, rev5</td><td class="num">ca. 1,00</td><td class="num">168</td><td class="num">0,17</td><td class="num">0,013</td><td class="num">50</td><td class="num">0,050</td><td class="num">1122</td><td class="num">28,66</td><td class="num muted">22,99</td></tr><tr><td>10¹⁸</td><td class="muted">HP-Laptop</td><td class="num">1,00</td><td class="num">803</td><td class="num">0,80</td><td class="num">0,048</td><td class="num">56</td><td class="num">0,056</td><td class="num">1136</td><td class="num">27,41</td><td class="num muted">21,71</td></tr><tr><td>5 · 10¹⁸</td><td class="muted">Asus-Laptop 2017</td><td class="num">1,00</td><td class="num">2266</td><td class="num">2,27</td><td class="num">0,177</td><td class="num">75</td><td class="num">0,075</td><td class="num">1224</td><td class="num">28,43</td><td class="num muted">20,90</td></tr><tr><td>10¹⁹</td><td class="muted">Asus-Laptop</td><td class="num">1,00</td><td class="num">3269</td><td class="num">3,27</td><td class="num">0,230</td><td class="num">66</td><td class="num">0,066</td><td class="num">1200</td><td class="num">27,43</td><td class="num muted">20,57</td></tr></tbody></table></div>
  <div class="row" style="margin-top:8px"><span>Lücken ≥ 900 werden mit wachsender Höhe viel häufiger, weil ln(p) wächst und 900 dort einem kleineren Merit entspricht. Gemessen am Merit sind große Lücken auf allen Höhen ungefähr gleich häufig. „ca.“: Lauf noch nicht vollständig, Breite bis zum letzten Treffer geschätzt.
  Downloads: <a href="daten/papa_asus_1016.txt">10¹⁶</a> · <a href="daten/papa_rev5_1017.txt">10¹⁷</a> · <a href="daten/papa_hp_1018.txt">10¹⁸</a> · <a href="daten/papa_asus_5x1018.txt">5 · 10¹⁸</a> · <a href="daten/papa_a_1019.txt">10¹⁹</a></span></div>
 </div>
