@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-05T11:01:12+01:00",
- "laeuft": false,
- "worker": 0,
+ "stand": "2026-12-05T11:11:48+01:00",
+ "laeuft": true,
+ "worker": 4,
  "bereich_start": 80000000000000000,
  "bereich_ende": 90000000000000000,
  "phase": "suche",
