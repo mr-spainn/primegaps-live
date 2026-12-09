@@ -1,17 +1,17 @@
 {
- "stand": "2026-12-09T21:03:22+01:00",
+ "stand": "2026-12-09T21:13:25+01:00",
  "laeuft": true,
  "worker": 4,
  "bereich_start": 70000000000000000,
  "bereich_ende": 80000000000000000,
  "phase": "suche",
- "bloecke_erledigt": 573370,
- "bloecke_ausgewertet": 573370,
+ "bloecke_erledigt": 574393,
+ "bloecke_ausgewertet": 574393,
  "bloecke_gesamt": 2000000,
- "anteil": 0.286685,
+ "anteil": 0.287197,
  "erreicht_bis": 70253940000000000,
- "zahlen_pro_s": 7966865346,
- "fertig_ca": "2026-12-20T05:45+01:00",
+ "zahlen_pro_s": 8063244515,
+ "fertig_ca": "2026-12-20T02:47+01:00",
  "naechster_bereich": null,
  "treffer": [
   {
@@ -1629,6 +1629,10 @@
   {
    "luecke": 936,
    "start": 72862367797953521
+  },
+  {
+   "luecke": 912,
+   "start": 72868342862286311
   }
  ]
 }
